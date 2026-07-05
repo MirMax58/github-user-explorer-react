@@ -1,4 +1,5 @@
-export default function UserCard({ userData }) {
+export default function UserCard({ userData, onSave }) {
+  console.log("рендериться", userData, onSave);
   if (!userData) return null;
 
   return (
@@ -12,7 +13,9 @@ export default function UserCard({ userData }) {
         <span>created at: {userData.created_at}</span>
         <span>updated at: {userData.updated_at}</span>
       </div>
-      <button className="user-card__save-btn">Save</button>
+      <button className="user-card__save-btn" onClick={() => onSave(userData)}>
+        Save
+      </button>
     </article>
   );
 }
