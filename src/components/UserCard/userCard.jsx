@@ -1,5 +1,4 @@
 export default function UserCard({ userData, onSave }) {
-  console.log("рендериться", userData, onSave);
   if (!userData) return null;
 
   return (

@@ -1,33 +1,39 @@
 import { useState, useEffect } from "react";
 import SearchFormInput from "./components/SearchForm/searchFormInput";
 import UserCard from "./components/UserCard/userCard";
+import SavedUsers from "./components/SavedUsers/SavedUsers";
 
 export default function App() {
   const [userData, setUserData] = useState(null);
-  const [savedUsers, setSavedUsers] = useState([]);
-
-  // Читаємо з localStorage при завантаженні
-  useEffect(() => {
-    const saved = localStorage.getItem("savedUsers");
-    const parsed = JSON.parse(saved) || [];
-    setSavedUsers(parsed);
-  }, []);
+  const [savedUsers, setSavedUsers] = useState(() => {
+    try {
+      const saved = localStorage.getItem("savedUsers");
+      return JSON.parse(saved) || [];
+    } catch {
+      return [];
+    }
+  });
 
   // Записуємо в localStorage при кожній зміні savedUsers
   useEffect(() => {
-    console.log("записуємо дані", savedUsers);
     localStorage.setItem("savedUsers", JSON.stringify(savedUsers));
   }, [savedUsers]);
 
+  // додавання в масив
   function handleSave(user) {
-    console.log("викликано", user);
     setSavedUsers((prev) => [...prev, user]);
+  }
+
+  // видалення з масиву
+  function handleRemove(userId) {
+    setSavedUsers((prev) => prev.filter((user) => user.id !== userId));
   }
 
   return (
     <div>
       <SearchFormInput onSearch={setUserData} />
       <UserCard userData={userData} onSave={handleSave} />
+      <SavedUsers savedUsers={savedUsers} onRemove={handleRemove} />
     </div>
   );
 }
