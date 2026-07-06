@@ -1,28 +1,45 @@
 export default function SavedUsers({ savedUsers, onRemove }) {
-  if (savedUsers.length === 0) return null;
-  {
-    return (
-      <section>
-        {savedUsers.map((user) => (
-          <article key={user.id}>
+  return (
+    <section className="saved-section">
+      {savedUsers.length > 0 && (
+        <h2 className="saved-section__title">Saved Users</h2>
+      )}
+      {savedUsers.length === 0 ? (
+        <p className="saved-section__empty">No saved users</p>
+      ) : (
+        savedUsers.map((user) => (
+          <article key={user.id} className="saved-card">
             <img src={user.avatar_url} alt="avatar" />
-            <div>
-              <h3>{user.name}</h3>
-              <p>{user.bio}</p>
-              <span>public repos: {user.public_repos}</span>
-              <span>quantity of followers: {user.followers}</span>
-              <span>created at: {user.created_at}</span>
-              <span>updated at: {user.updated_at}</span>
+            <div className="saved-card__content">
+              <h3>{user.name || user.login}</h3>
+              <p>{user.bio || "No bio"}</p>
+              <div className="saved-card__spans">
+                <span className="saved-section__public">
+                  public repos: {user.public_repos}
+                </span>
+
+                <span className="saved-card__followers">
+                  followers: {user.followers}
+                </span>
+
+                <span className="saved-card__created">
+                  created at: {new Date(user.created_at).toLocaleDateString()}
+                </span>
+
+                <span className="saved-card__updated">
+                  updated at: {new Date(user.updated_at).toLocaleDateString()}
+                </span>
+              </div>
             </div>
             <button
-              className="user-card__save-btn"
+              className="saved-card__remove-btn"
               onClick={() => onRemove(user.id)}
             >
               Remove
             </button>
           </article>
-        ))}
-      </section>
-    );
-  }
+        ))
+      )}
+    </section>
+  );
 }

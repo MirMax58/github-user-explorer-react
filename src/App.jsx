@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import SearchFormInput from "./components/SearchForm/searchFormInput";
 import UserCard from "./components/UserCard/userCard";
 import SavedUsers from "./components/SavedUsers/SavedUsers";
+import Header from "./components/Header/Header";
+import Footer from "./components/Footer/Footer";
 
 export default function App() {
   const [userData, setUserData] = useState(null);
@@ -24,20 +26,30 @@ export default function App() {
     setSavedUsers((prev) => {
       const alreadySaved = prev.some((u) => u.id === user.id);
       if (alreadySaved) return prev;
+      if (prev.length >= 5) {
+        alert("max quantity of saved users - 5");
+        return prev;
+      }
       return [...prev, user];
     });
+    setUserData(null);
   }
 
   // видалення з масиву
   function handleRemove(userId) {
+    console.log("handleRemove");
     setSavedUsers((prev) => prev.filter((user) => user.id !== userId));
   }
 
   return (
-    <div>
-      <SearchFormInput onSearch={setUserData} />
-      <UserCard userData={userData} onSave={handleSave} />
-      <SavedUsers savedUsers={savedUsers} onRemove={handleRemove} />
+    <div id="root">
+      <Header />
+      <main className="main">
+        <SearchFormInput onSearch={setUserData} />
+        <UserCard userData={userData} onSave={handleSave} />
+        <SavedUsers savedUsers={savedUsers} onRemove={handleRemove} />
+      </main>
+      {/* <Footer /> */}
     </div>
   );
 }

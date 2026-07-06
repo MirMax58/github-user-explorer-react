@@ -1,0 +1,38 @@
+.header {
+  width: 100%;
+  background: var(--bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.header__container {
+  width: 100%;
+  max-width: 1126px;
+  padding: 0 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header__text-logo {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-h);
+  margin: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__text-logo::before {
+  content: "👤";
+  font-size: 18px;
+}

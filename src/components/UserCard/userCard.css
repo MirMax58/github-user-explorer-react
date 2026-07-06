@@ -1,0 +1,92 @@
+.user-card {
+  width: 100%;
+  max-width: 600px;
+
+  display: flex;
+  gap: 16px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  padding: 16px;
+
+  transition: all 0.2s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.user-card__avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.user-card__text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.user-card__name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.user-card__bio {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.user-card__public,
+.user-card__followers,
+.user-card__created,
+.user-card__updated {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.user-card__save-btn {
+  align-self: flex-start;
+  margin-left: auto;
+
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: #fff;
+
+  padding: 8px 14px;
+  border-radius: 8px;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.user-card__save-btn:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.user-card__save-btn:active {
+  transform: scale(0.97);
+}
+
+.user-card__spans {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  font-size: 13px;
+  color: var(--text-secondary);
+}

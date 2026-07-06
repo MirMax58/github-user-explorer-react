@@ -28,11 +28,21 @@ export default function SearchFormInput({ onSearch }) {
   };
   //JSX return
   return (
-    <form onSubmit={handleSubmit}>
-      <input type="text" value={NameValue} onChange={handleChange} />
-      <button type="submit">Search</button>
-      {isLoading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
+    <form className="search-form" onSubmit={handleSubmit}>
+      <div className="input-group search-form__group">
+        <input
+          type="text"
+          className="form-control"
+          placeholder="Enter GitHub username..."
+          onChange={handleChange}
+        />
+
+        <button className="btn btn-success" type="submit" disabled={isLoading}>
+          {isLoading ? "Loading..." : "Search"}
+        </button>
+      </div>
+
+      {error && <p className="search-form__error">{error}</p>}
     </form>
   );
 }

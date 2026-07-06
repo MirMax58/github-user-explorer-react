@@ -1,0 +1,135 @@
+.saved-section {
+  width: 100%;
+  max-width: 600px;
+
+  margin-top: 32px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.saved-section__title {
+  margin-bottom: 16px;
+
+  font-size: 22px;
+  font-weight: 600;
+
+  color: var(--text);
+}
+
+.saved-section__empty {
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.saved-card {
+  display: flex;
+  gap: 16px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  padding: 16px;
+  margin-bottom: 16px;
+
+  transition: 0.2s;
+}
+
+.saved-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.saved-card img {
+  width: 80px;
+  height: 80px;
+
+  border-radius: 50%;
+
+  flex-shrink: 0;
+}
+
+.saved-card__content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saved-card__content h3 {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 18px;
+}
+
+.saved-card__content p {
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  line-height: 1.4;
+}
+
+.saved-card__spans {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  margin-top: 8px;
+}
+
+.saved-card__spans span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.saved-card__remove-btn {
+  align-self: flex-start;
+
+  padding: 8px 14px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: var(--danger);
+  color: white;
+
+  cursor: pointer;
+  transition: 0.2s;
+  border: 2px solid transparent;
+}
+
+.saved-card__remove-btn:hover {
+  opacity: 0.9;
+  animation: neonBorder 1s infinite alternate;
+}
+
+@keyframes neonBorder {
+  from {
+    box-shadow:
+      0 0 5px red,
+      0 0 10px red,
+      0 0 20px rgba(255, 0, 0, 0.5);
+    border-color: red;
+  }
+
+  to {
+    box-shadow:
+      0 0 2px red,
+      0 0 6px red,
+      0 0 12px rgba(255, 0, 0, 0.3);
+    border-color: #ff3b3b;
+  }
+}
+
+.saved-card:has(.saved-card__remove-btn:hover) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 10px rgba(255, 0, 0, 0.4),
+    0 0 20px rgba(255, 0, 0, 0.2);
+  border: 2px solid red;
+}
