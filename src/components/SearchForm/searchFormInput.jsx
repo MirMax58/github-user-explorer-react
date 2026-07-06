@@ -4,6 +4,10 @@ import { fetchUser } from "../Api/github";
 export default function SearchFormInput({ onSearch }) {
   //стан
   const [NameValue, setNameValue] = useState("");
+  // стан для помилки
+  const [error, setError] = useState(null);
+  // стан для loading...
+  const [isLoading, setIsLoading] = useState(false);
   //обробники подій
   const handleChange = (event) => {
     setNameValue(event.target.value);
@@ -11,11 +15,15 @@ export default function SearchFormInput({ onSearch }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setIsLoading(true);
+    setError(null);
     try {
       const data = await fetchUser(NameValue);
       onSearch(data);
     } catch (error) {
-      console.log(error.message);
+      setError(error.message);
+    } finally {
+      setIsLoading(false);
     }
   };
   //JSX return
@@ -23,6 +31,8 @@ export default function SearchFormInput({ onSearch }) {
     <form onSubmit={handleSubmit}>
       <input type="text" value={NameValue} onChange={handleChange} />
       <button type="submit">Search</button>
+      {isLoading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
     </form>
   );
 }
