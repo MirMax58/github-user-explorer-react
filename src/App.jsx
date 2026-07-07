@@ -7,6 +7,7 @@ import Footer from "./components/Footer/Footer";
 
 export default function App() {
   const [userData, setUserData] = useState(null);
+  const [message, setMessage] = useState("");
   const [savedUsers, setSavedUsers] = useState(() => {
     try {
       const saved = localStorage.getItem("savedUsers");
@@ -25,7 +26,13 @@ export default function App() {
   function handleSave(user) {
     setSavedUsers((prev) => {
       const alreadySaved = prev.some((u) => u.id === user.id);
-      if (alreadySaved) return prev;
+      if (alreadySaved) {
+        setMessage("❗ This profile has already been added.");
+        setTimeout(() => {
+          setMessage("");
+        }, 3000);
+        return prev;
+      }
       if (prev.length >= 5) {
         alert("max quantity of saved users - 5");
         return prev;
@@ -46,10 +53,11 @@ export default function App() {
       <Header />
       <main className="main">
         <SearchFormInput onSearch={setUserData} />
-        <UserCard userData={userData} onSave={handleSave} />
+        {message && <div className="message error">{message}</div>}
+        <UserCard userData={userData} onSave={handleSave} message={message} />
         <SavedUsers savedUsers={savedUsers} onRemove={handleRemove} />
       </main>
-      {/* <Footer /> */}
+      <Footer />
     </div>
   );
 }

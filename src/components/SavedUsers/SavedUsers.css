@@ -133,3 +133,78 @@
     0 0 20px rgba(255, 0, 0, 0.2);
   border: 2px solid red;
 }
+
+/* Adaptive */
+/* Adaptive */
+
+@media (max-width: 768px) {
+  .saved-section {
+    padding: 0 12px;
+  }
+
+  .saved-section__title {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .saved-card {
+    flex-direction: column;
+    align-items: center;
+
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .saved-card img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .saved-card__content {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .saved-card__spans {
+    align-items: center;
+  }
+
+  .saved-card__remove-btn {
+    width: 100%;
+    align-self: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .saved-section {
+    padding: 0 8px;
+  }
+
+  .saved-card {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .saved-card img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .saved-card__content h3 {
+    font-size: 16px;
+  }
+
+  .saved-card__content p {
+    font-size: 13px;
+  }
+
+  .saved-card__spans span {
+    font-size: 12px;
+  }
+
+  .saved-card__remove-btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+}

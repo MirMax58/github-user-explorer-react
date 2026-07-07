@@ -3,7 +3,7 @@ import { fetchUser } from "../Api/github";
 
 export default function SearchFormInput({ onSearch }) {
   //стан
-  const [NameValue, setNameValue] = useState("");
+  const [nameValue, setNameValue] = useState("");
   // стан для помилки
   const [error, setError] = useState(null);
   // стан для loading...
@@ -18,14 +18,16 @@ export default function SearchFormInput({ onSearch }) {
     setIsLoading(true);
     setError(null);
     try {
-      const data = await fetchUser(NameValue);
+      const data = await fetchUser(nameValue);
       onSearch(data);
+      setNameValue("");
     } catch (error) {
       setError(error.message);
     } finally {
       setIsLoading(false);
     }
   };
+
   //JSX return
   return (
     <form className="search-form" onSubmit={handleSubmit}>
@@ -34,7 +36,8 @@ export default function SearchFormInput({ onSearch }) {
           type="text"
           className="form-control"
           placeholder="Enter GitHub username..."
-          onChange={handleChange}
+          value={nameValue}
+          onChange={(e) => setNameValue(e.target.value)}
         />
 
         <button className="btn btn-success" type="submit" disabled={isLoading}>

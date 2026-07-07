@@ -32,7 +32,6 @@ export default function UserCard({ userData, onSave }) {
           </span>
         </div>
       </div>
-
       <button
         className="user-card__save-btn btn btn-success"
         onClick={() => onSave(userData)}

@@ -8,6 +8,7 @@
   top: 0;
   display: flex;
   justify-content: center;
+  z-index: 10;
 }
 
 .header__container {
@@ -35,4 +36,32 @@
 .header__text-logo::before {
   content: "👤";
   font-size: 18px;
+}
+
+/* Adaptive  */
+@media (max-width: 768) {
+  .header {
+    padding: 14px 0;
+  }
+  .header__text-logo {
+    font-size: 18px;
+  }
+  .header__text-logo::before {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 12px 0;
+  }
+  .header__container {
+    padding: 0 12px;
+  }
+  .header__text-logo {
+    font-size: 16px;
+  }
+  .header__text-logo::before {
+    font-size: 15px;
+  }
 }
